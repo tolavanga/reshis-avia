@@ -1,0 +1,86 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Примитивы палитры */
+    --navy-950: oklch(0.18 0.055 255);
+    --navy-900: oklch(0.235 0.065 252);
+    --navy-800: oklch(0.30 0.075 250);
+    --teal-800: oklch(0.43 0.085 184);
+    --teal-700: oklch(0.53 0.10 182);
+    --accent-turquoise: oklch(0.82 0.135 180);
+    --accent-yellow: oklch(0.86 0.145 88);
+    --accent-yellow-light: oklch(0.91 0.13 91);
+    --off-white: oklch(0.975 0.008 220);
+
+    /* Семантические токены */
+    --page-dark: var(--navy-950);
+    --page-light: oklch(0.965 0.012 230);
+    --surface-light: var(--off-white);
+    --text-on-dark: var(--off-white);
+    --text-on-light: oklch(0.25 0.05 244);
+
+    /* Совместимость с компонентами shadcn/ui */
+    --background: 220 30% 96%;
+    --foreground: 207 48% 16%;
+    --card: 210 30% 98%;
+    --card-foreground: 207 48% 16%;
+    --popover: 210 30% 98%;
+    --popover-foreground: 207 48% 16%;
+    --primary: 176 83% 24%;
+    --primary-foreground: 150 25% 99%;
+    --secondary: 205 25% 93%;
+    --secondary-foreground: 207 48% 16%;
+    --muted: 205 25% 93%;
+    --muted-foreground: 202 18% 36%;
+    --accent: 168 24% 91%;
+    --accent-foreground: 176 83% 24%;
+    --destructive: 13 53% 38%;
+    --destructive-foreground: 150 25% 99%;
+    --border: 200 22% 84%;
+    --input: 200 22% 78%;
+    --ring: 176 83% 24%;
+    --radius: 0.75rem;
+  }
+
+  * {
+    @apply border-border;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 88px;
+    background: var(--page-dark);
+    font-family: "Manrope Variable", "Segoe UI", sans-serif;
+  }
+
+  body {
+    @apply text-foreground;
+    min-width: 320px;
+    margin: 0;
+    background: var(--page-dark);
+    font-size: 16px;
+    line-height: 1.6;
+    font-variant-numeric: tabular-nums;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button,
+  input {
+    font: inherit;
+  }
+
+  button,
+  [role="button"] {
+    cursor: pointer;
+  }
+
+  ::selection {
+    background: var(--accent-turquoise);
+    color: var(--navy-950);
+  }
+}
